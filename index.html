@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinley's Birthday Gift 🎉</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fbeaff, #e0f7fa);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      color: #444;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      color: #6a4c93;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 1em;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background-color: #f497b6;
+    }
+
+    #giftMessage {
+      display: none;
+      font-size: 1.3em;
+      line-height: 1.6em;
+      max-width: 600px;
+      margin: 50px auto;
+      color: #6a4c93;
+      background-color: rgba(255,255,255,0.7);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .confetti, .butterfly {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday, Kinley! 🎉</h1>
+  <button onclick="showGift()">Show Your Surprise</button>
+
+  <div id="giftMessage"></div>
+
+  <script>
+    function showGift() {
+      document.getElementById('giftMessage').style.display = 'block';
+      createConfetti(80);
+      createButterflies(15);
+      typeGiftMessage("🎉 Hey Kinley! Wishing you the happiest of birthdays!<br>Hope your day’s filled with smiles, good vibes, and all your favorite things.<br>You deserve an awesome year ahead — let’s celebrate big! 🎂🎈");
+    }
+
+    function typeGiftMessage(message) {
+      const container = document.getElementById('giftMessage');
+      container.innerHTML = "";
+      let i = 0;
+      const interval = setInterval(() => {
+        container.innerHTML += message.charAt(i);
+        i++;
+        if (i >= message.length) clearInterval(interval);
+      }, 40);
+    }
+
+    // --- Confetti animation ---
+    function createConfetti(count) {
+      for (let i = 0; i < count; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.width = confetti.style.height = Math.random() * 8 + 4 + 'px';
+        confetti.style.backgroundColor = ['#ffb6c1','#ffc3a0','#c8e7ff','#e6b0aa','#d1c4e9'][Math.floor(Math.random()*5)];
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.top = '-10px';
+        document.body.appendChild(confetti);
+
+        const fallDuration = Math.random() * 3 + 3;
+        const moveX = (Math.random() - 0.5) * 100;
+        confetti.animate([
+          { transform: 'translate(0, 0)', opacity: 1 },
+          { transform: `translate(${moveX}px, ${window.innerHeight + 20}px)`, opacity: 0.8 }
+        ], { duration: fallDuration * 1000, iterations: 1, easing: 'ease-in' })
+        .onfinish = () => confetti.remove();
+      }
+    }
+
+    // --- Butterfly animation ---
+    function createButterflies(count) {
+      for (let i = 0; i < count; i++) {
+        const butterfly = document.createElement('div');
+        butterfly.classList.add('butterfly');
+        butterfly.textContent = '🦋';
+        butterfly.style.left = Math.random() * window.innerWidth + 'px';
+        butterfly.style.bottom = '-20px';
+        document.body.appendChild(butterfly);
+
+        const flyDuration = Math.random() * 5 + 5;
+        const driftX = (Math.random() - 0.5) * 200;
+        butterfly.animate([
+          { transform: 'translate(0, 0)', opacity: 1 },
+          { transform: `translate(${driftX}px, -${window.innerHeight + 100}px)`, opacity: 0 }
+        ], { duration: flyDuration * 1000, iterations: 1, easing: 'ease-out' })
+        .onfinish = () => butterfly.remove();
+      }
+    }
+  </script>
+</body>
+</html>
